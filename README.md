@@ -42,7 +42,7 @@ sudo ./scripts/install.sh
 2. Optional: put your healthchecks.io URL in `/etc/margin-alert/margin-alert.env`.
 3. Baseline run: `sudo systemctl start margin-alert.service`
 4. Check it: `sudo cat /opt/margin-alert/state.json` and `sudo tail /opt/margin-alert/margin_watch.log`
-5. Test message: `sudo systemd-run --wait --pipe -p EnvironmentFile=/etc/edgar-alert/edgar-alert.env /usr/bin/python3 /opt/margin-alert/margin_watch.py --test-telegram`
+5. Test message: `sudo bash -c 'set -a; . /etc/edgar-alert/edgar-alert.env; set +a; python3 /opt/margin-alert/margin_watch.py --test-telegram'`
 6. Start hourly runs: `sudo systemctl enable --now margin-alert.timer`
 
 To change symbols: edit `SYMBOLS` and re-run `install.sh`. A new symbol gets
