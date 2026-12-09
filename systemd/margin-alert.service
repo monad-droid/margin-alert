@@ -1,0 +1,25 @@
+[Unit]
+Description=margin-alert: check Robinhood maintenance_ratio (one poll)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Reuse the RoboStrategy bot: TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are read
+# from edgar-alert's existing env file. systemd only reads it; it is not changed.
+EnvironmentFile=/etc/edgar-alert/edgar-alert.env
+# margin-alert's own settings (HEALTHCHECK_URL). Leading "-" = optional file.
+EnvironmentFile=-/etc/margin-alert/margin-alert.env
+WorkingDirectory=/opt/margin-alert
+ExecStart=/usr/bin/python3 /opt/margin-alert/margin_watch.py
+TimeoutStartSec=5min
+
+# Hardening: only /opt/margin-alert (state + log) is writable.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/margin-alert
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
